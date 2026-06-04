@@ -1,0 +1,1240 @@
+
+
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LIVIZY HOME | Precision Engineering for Modern Living</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-error-container": "#93000a",
+        "tertiary-container": "#00768f",
+        "secondary-fixed": "#e9e0e1",
+        "surface-container-high": "#ffe1e0",
+        "on-primary-fixed-variant": "#93001a",
+        "on-surface-variant": "#5c403e",
+        "outline-variant": "#e5bdbb",
+        "secondary-fixed-dim": "#cdc4c5",
+        "on-tertiary-fixed": "#001f27",
+        "surface-container-low": "#fff0ef",
+        "tertiary": "#005c70",
+        "inverse-primary": "#ffb3b0",
+        "error": "#ba1a1a",
+        "neutral-gray": "#F5F5F7",
+        "surface-tint": "#be0926",
+        "secondary-container": "#e9e0e1",
+        "on-secondary": "#ffffff",
+        "surface-dim": "#f2d3d1",
+        "on-tertiary": "#ffffff",
+        "surface-container-lowest": "#ffffff",
+        "on-primary-fixed": "#410006",
+        "on-secondary-fixed": "#1e1b1c",
+        "border-glass": "rgba(255, 255, 255, 0.4)",
+        "outline": "#906f6d",
+        "text-muted": "#6E6E73",
+        "surface-variant": "#fadbd9",
+        "tertiary-fixed-dim": "#7dd2ee",
+        "surface-container": "#ffe9e7",
+        "surface": "#fff8f7",
+        "on-tertiary-container": "#d5f3ff",
+        "error-container": "#ffdad6",
+        "on-primary": "#ffffff",
+        "on-secondary-container": "#696364",
+        "background": "#fff8f7",
+        "on-error": "#ffffff",
+        "primary": "#ab0020",
+        "surface-bright": "#fff8f7",
+        "inverse-on-surface": "#ffedeb",
+        "primary-fixed": "#ffdad8",
+        "on-primary-container": "#ffeae8",
+        "on-secondary-fixed-variant": "#4b4546",
+        "tertiary-fixed": "#b4ebff",
+        "secondary": "#635d5e",
+        "surface-container-highest": "#fadbd9",
+        "primary-fixed-dim": "#ffb3b0",
+        "inverse-surface": "#3f2c2b",
+        "on-surface": "#281717",
+        "on-background": "#281717",
+        "surface-glass": "rgba(255, 255, 255, 0.7)",
+        "primary-container": "#d22032",
+        "on-tertiary-fixed-variant": "#004e5f"
+      },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      spacing: { "container-max": "1280px", "section-padding": "120px", "gutter": "24px", "unit": "8px", "margin-mobile": "20px" },
+      fontFamily: {
+        "label-sm": ["Montserrat"],
+        "body-md": ["Plus Jakarta Sans"],
+        "display-lg-mobile": ["Montserrat"],
+        "body-lg": ["Plus Jakarta Sans"],
+        "headline-md": ["Montserrat"],
+        "display-lg": ["Montserrat"]
+      },
+      fontSize: {
+        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+        "display-lg-mobile": ["40px", { lineHeight: "48px", letterSpacing: "-0.01em", fontWeight: "700" }],
+        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+        "headline-md": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+        "display-lg": ["64px", { lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "700" }]
+      }
+    }
+  }
+}
+</script>
+<style>
+  /* ── Glass Cards ── */
+  .glass-card {
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .glass-card:hover {
+    background: rgba(255,255,255,0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.05);
+  }
+  /* ── Fade-in ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+  }
+  @keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+  /* ── Reveal scroll ── */
+  .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.active { opacity:1; transform:translateY(0); }
+  /* ── Nav scrolled ── */
+  .nav-scrolled { background: rgba(255,255,255,0.95) !important; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  /* ── Category overlay ── */
+  .category-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  }
+  /* ── Category hover indicator ── */
+  .category-hover:hover .category-indicator { width:32px; background-color:#ab0020; }
+  /* ── Mobile menu ── */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+    opacity: 0;
+  }
+  #mobile-menu.open {
+    max-height: 500px;
+    opacity: 1;
+  }
+  /* ── Hamburger ── */
+  .ham-bar { transition: all 0.3s ease; }
+  .ham-open .bar1 { transform: translateY(8px) rotate(45deg); }
+  .ham-open .bar2 { opacity: 0; transform: scaleX(0); }
+  .ham-open .bar3 { transform: translateY(-8px) rotate(-45deg); }
+  /* ── Scrollbar hide ── */
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  /* ── Section divider ── */
+  .section-divider { border-top: 1px solid rgba(229,189,187,0.3); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav id="main-header" class="fixed top-0 w-full z-50 bg-surface-glass backdrop-blur-xl border-b border-border-glass h-20 transition-all duration-300">
+  <div class="flex justify-between items-center h-full px-6 max-w-[1280px] mx-auto">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2 font-display-lg text-[24px] tracking-tighter font-bold text-primary-container">
+      <img src="LIME.png" style="
+    width: 40px;
+"/>
+      <span>LIVIZY HOME</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center space-x-10">
+      <a href="#home"       class="nav-link text-primary border-b-2 border-primary pb-1 font-body-md text-body-md hover:scale-105 transition-all duration-300">Ecosystem</a>
+      <a href="#categories" class="nav-link text-text-muted hover:text-on-surface font-body-md text-body-md hover:scale-105 transition-all duration-300">Categories</a>
+      <a href="#products"   class="nav-link text-text-muted hover:text-on-surface font-body-md text-body-md hover:scale-105 transition-all duration-300">Products</a>
+      <a href="#why-us"     class="nav-link text-text-muted hover:text-on-surface font-body-md text-body-md hover:scale-105 transition-all duration-300">Why Us</a>
+      <a href="#contact"    class="nav-link text-text-muted hover:text-on-surface font-body-md text-body-md hover:scale-105 transition-all duration-300">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="#contact" class="bg-primary-container text-on-primary px-6 py-2 rounded-full font-label-sm text-label-sm active:scale-95 duration-200 transition-all hover:scale-105 hidden sm:block">
+        Get Quote
+      </a>
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[6px] z-50" aria-label="Toggle menu">
+        <span class="ham-bar bar1 block w-6 h-[2px] bg-on-surface rounded-full"></span>
+        <span class="ham-bar bar2 block w-6 h-[2px] bg-on-surface rounded-full"></span>
+        <span class="ham-bar bar3 block w-6 h-[2px] bg-on-surface rounded-full"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-t border-outline-variant/30">
+    <div class="px-6 py-6 flex flex-col gap-1">
+      <a href="#home"       class="mobile-link py-3 px-4 rounded-xl text-body-md font-semibold text-primary bg-primary/5 border border-primary/10">Ecosystem</a>
+      <a href="#categories" class="mobile-link py-3 px-4 rounded-xl text-body-md font-semibold text-on-surface hover:bg-surface-container transition-colors">Categories</a>
+      <a href="#products"   class="mobile-link py-3 px-4 rounded-xl text-body-md font-semibold text-on-surface hover:bg-surface-container transition-colors">Products</a>
+      <a href="#why-us"     class="mobile-link py-3 px-4 rounded-xl text-body-md font-semibold text-on-surface hover:bg-surface-container transition-colors">Why Us</a>
+      <a href="#contact"    class="mobile-link py-3 px-4 rounded-xl text-body-md font-semibold text-on-surface hover:bg-surface-container transition-colors">Contact</a>
+      <a href="#contact" class="mt-3 bg-primary-container text-on-primary px-6 py-3 rounded-full font-label-sm text-center font-bold tracking-wider">Get Quote</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — ECOSYSTEM (HOME)
+═══════════════════════════════════════ -->
+<section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover scale-105"
+         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpUtptOJy2V-ukRLS54M7cq_pdT6d5fUk1AwDBUYO2dbFV8HPuq2ok3UFVOm2ICQzYuktnUWPcoafXo8HCROmiTJKFUY0K4UF8W03b4kQ575_LV4hmXQOF7gTvum-CVrX59sRNVu1xKbYNGvvbhrzcyftU_ga4CGQKzTulbmIwnqWysbICUS8XD-n1rHksx17P2nW0431sd4_ga_T8EUzc866FggMyah6oUd-EwnBHsLofbVFYpa77Bq815EFcfbY8ewz6fqbg_g">
+    <div class="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+    <div class="reveal active">
+      <div class="flex flex-wrap gap-3 mb-8">
+        <span class="px-3 py-1 bg-surface-container/60 backdrop-blur-md rounded-full text-primary font-label-sm text-[10px] uppercase tracking-widest flex items-center gap-1 border border-primary/10">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">verified</span> Matter Compatible
+        </span>
+        <span class="px-3 py-1 bg-surface-container/60 backdrop-blur-md rounded-full text-text-muted font-label-sm text-[10px] uppercase tracking-widest flex items-center gap-1 border border-outline-variant/30">
+          <span class="material-symbols-outlined text-[14px]">mic</span> Voice Control
+        </span>
+      </div>
+      <h1 class="font-display-lg text-display-lg-mobile md:text-[64px] md:leading-[72px] mb-6 text-on-surface leading-tight" style="letter-spacing:-0.02em;">
+        SMART AUTOMATION <br><span class="text-primary">FOR MODERN LIVING</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-text-muted max-w-xl mb-10">
+        Transform your home into an intelligent ecosystem that anticipates your needs. Precision engineering meets architectural elegance for the ultimate living experience.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#products" class="bg-primary-container text-on-primary px-8 py-4 rounded-full font-label-sm text-label-sm font-bold hover:scale-105 transition-all shadow-xl shadow-primary/20 hover:bg-primary">
+          Explore Products
+        </a>
+        <a href="#contact" class="border-[1.5px] border-on-surface text-on-surface px-8 py-4 rounded-full font-label-sm text-label-sm font-bold hover:bg-on-surface hover:text-background transition-all">
+          Contact Us
+        </a>
+      </div>
+    </div>
+    <!-- Orbit graphic -->
+    <div class="hidden lg:flex items-center justify-center">
+      <div class="aspect-square glass-card rounded-full p-12 border-primary/20 flex items-center justify-center relative w-[400px] h-[400px]">
+        <div class="w-24 h-24 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary z-10 shadow-2xl shadow-primary/30 animate-pulse">
+          <span class="material-symbols-outlined text-5xl">hub</span>
+        </div>
+        <div class="absolute inset-0 animate-[spin_30s_linear_infinite]">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 glass-card rounded-xl flex items-center justify-center text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-3xl">lightbulb</span>
+          </div>
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-16 h-16 glass-card rounded-xl flex items-center justify-center text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-3xl">sensors</span>
+          </div>
+          <div class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 glass-card rounded-xl flex items-center justify-center text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-3xl">smartphone</span>
+          </div>
+          <div class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-16 h-16 glass-card rounded-xl flex items-center justify-center text-primary border border-primary/20">
+            <span class="material-symbols-outlined text-3xl">toggle_on</span>
+          </div>
+        </div>
+        <div class="absolute inset-16 border border-primary/10 rounded-full border-dashed animate-[spin_40s_linear_infinite_reverse]"></div>
+        <div class="absolute inset-32 border border-primary/5 rounded-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Snapshot -->
+<section class="py-20 bg-surface-container-lowest section-divider">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-display-lg text-headline-md mb-4 text-on-surface">About LIVIZY HOME</h2>
+      <div class="w-16 h-1 bg-primary mx-auto mb-6"></div>
+      <p class="text-text-muted font-body-md max-w-2xl mx-auto">Defining the standard for high-end home automation with visionary technology and seamless integration.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div class="glass-card p-8 rounded-[24px] reveal">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4">home_iot_device</span>
+        <h3 class="font-body-lg font-bold mb-2">Smart Living</h3>
+        <p class="text-text-muted font-body-md">Adaptive environments that learn your routines and adjust light and climate automatically.</p>
+      </div>
+      <div class="glass-card p-8 rounded-[24px] reveal" style="transition-delay:100ms;">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4">security</span>
+        <h3 class="font-body-lg font-bold mb-2">Safe &amp; Secure</h3>
+        <p class="text-text-muted font-body-md">Military-grade encryption and real-time monitoring to keep your sanctuary protected.</p>
+      </div>
+      <div class="glass-card p-8 rounded-[24px] reveal" style="transition-delay:200ms;">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4">energy_savings_leaf</span>
+        <h3 class="font-body-lg font-bold mb-2">Energy Efficient</h3>
+        <p class="text-text-muted font-body-md">Optimized energy consumption that reduces your carbon footprint without compromise.</p>
+      </div>
+      <div class="glass-card p-8 rounded-[24px] reveal" style="transition-delay:300ms;">
+        <span class="material-symbols-outlined text-primary text-4xl mb-4">settings_remote</span>
+        <h3 class="font-body-lg font-bold mb-2">Easy Control</h3>
+        <p class="text-text-muted font-body-md">Unified interface for all your devices, accessible from anywhere in the world.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+      <div><p class="font-display-lg text-[48px] text-on-surface font-extrabold counter" data-target="19">0</p><p class="text-text-muted font-label-sm uppercase tracking-widest">Products</p></div>
+      <div><p class="font-display-lg text-[48px] text-on-surface font-extrabold counter" data-target="1000">0</p><p class="text-text-muted font-label-sm uppercase tracking-widest">Devices</p></div>
+      <div><p class="font-display-lg text-[48px] text-on-surface font-extrabold counter" data-target="150">0</p><p class="text-text-muted font-label-sm uppercase tracking-widest">Projects</p></div>
+      <div><p class="font-display-lg text-[48px] text-on-surface font-extrabold">24/7</p><p class="text-text-muted font-label-sm uppercase tracking-widest">Support</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ecosystem Detail -->
+<section class="py-20 overflow-hidden section-divider">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+      <div class="lg:w-1/2 reveal">
+        <h2 class="font-display-lg text-headline-md mb-6 text-on-surface">One Ecosystem. <br><span class="text-primary">Endless Possibilities.</span></h2>
+        <p class="text-text-muted font-body-lg mb-8 leading-relaxed">LIVIZY HOME acts as the central brain of your residence. Our gateway bridges diverse protocols—Zigbee, Matter, and Wi-Fi—into a single, high-speed neural network.</p>
+        <ul class="space-y-4">
+          <li class="flex items-center gap-3 hover:translate-x-2 transition-transform duration-300"><span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">check_circle</span><span class="font-body-md font-semibold">Unified Gateway Hub</span></li>
+          <li class="flex items-center gap-3 hover:translate-x-2 transition-transform duration-300"><span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">check_circle</span><span class="font-body-md font-semibold">Seamless Multi-Protocol Sensor Sync</span></li>
+          <li class="flex items-center gap-3 hover:translate-x-2 transition-transform duration-300"><span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">check_circle</span><span class="font-body-md font-semibold">Real-time Mobile App Synchronization</span></li>
+        </ul>
+      </div>
+      <div class="lg:w-1/2 relative reveal" style="transition-delay:200ms;">
+        <div class="relative rounded-[48px] overflow-hidden bg-neutral-gray p-8 md:p-16 flex items-center justify-center">
+          <img alt="Smart home ecosystem" class="max-w-full h-auto drop-shadow-2xl rounded-3xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGa3bWbMtCQ_79y1vHxyWad77d4Cfsqahr6_bX255rcPTarjqDnMAmw7U52NPwhLxD-77jtQK9O8zNe4hOkDSVLcBDyZ5jBZjIjtFf62zADihqu_9h0AfWrVayBi9oL20GKA1Lju7zDOGyVQcsHVMOcIK3rQRTQvx0ELkWD-fdeE1E_JfCMsC2D0k8AWnLBHv2M5mMuDbxeVF3GyDEHbRB8qLvfDPsBlI6DCHli5stchr1UTWX_N0j5AywkEA5l1s73s9AeSNdXg">
+          <div class="hidden lg:block absolute top-1/4 left-8 glass-card px-4 py-2 rounded-full animate-pulse">
+            <span class="flex items-center gap-2 text-primary font-bold text-sm"><div class="w-2 h-2 rounded-full bg-primary"></div> Lighting Control</span>
+          </div>
+          <div class="hidden lg:block absolute bottom-1/4 right-8 glass-card px-4 py-2 rounded-full animate-pulse" style="animation-delay:1s;">
+            <span class="flex items-center gap-2 text-primary font-bold text-sm"><div class="w-2 h-2 rounded-full bg-primary"></div> Security Mesh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — CATEGORIES
+═══════════════════════════════════════ -->
+<section id="categories" class="py-20 bg-surface-container-low section-divider">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <!-- Section header -->
+    <div class="relative flex flex-col items-start mb-16 reveal">
+      <div class="absolute -left-4 top-0 w-1 h-12 bg-primary hidden md:block"></div>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3">Product Line</span>
+      <h2 class="font-display-lg text-display-lg-mobile md:text-headline-md leading-none uppercase tracking-tight mb-4">
+        Product<br><span class="text-text-muted">Categories</span>
+      </h2>
+      <p class="max-w-xl text-text-muted font-body-lg mt-2">A comprehensive ecosystem of precision-engineered smart home solutions designed to integrate seamlessly into modern living spaces.</p>
+    </div>
+
+    <!-- Categories grid + product images -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Left: Categories -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="group category-hover p-8 rounded-3xl glass-card reveal">
+          <div class="flex justify-between items-start mb-4">
+            <span class="material-symbols-outlined text-primary text-4xl">hub</span>
+            <div class="category-indicator w-8 h-1 bg-neutral-gray transition-all duration-300"></div>
+          </div>
+          <h3 class="font-headline-md text-[24px] mb-2">SMART GATEWAYS</h3>
+          <p class="text-text-muted font-body-md mb-4">The brain of your home. Matter, Zigbee &amp; Wi-Fi Control Hubs for unified automation.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Matter</span>
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Zigbee 3.0</span>
+          </div>
+        </div>
+        <div class="group category-hover p-8 rounded-3xl glass-card reveal" style="transition-delay:80ms;">
+          <div class="flex justify-between items-start mb-4">
+            <span class="material-symbols-outlined text-primary text-4xl">developer_board</span>
+            <div class="category-indicator w-8 h-1 bg-neutral-gray transition-all duration-300"></div>
+          </div>
+          <h3 class="font-headline-md text-[24px] mb-2">SMART SWITCH MODULES</h3>
+          <p class="text-text-muted font-body-md mb-4">Invisible intelligence. Compact modules for 1CH, 2CH, 3CH, and 4CH configurations.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">In-wall</span>
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Multi-channel</span>
+          </div>
+        </div>
+        <div class="group category-hover p-8 rounded-3xl glass-card reveal" style="transition-delay:160ms;">
+          <div class="flex justify-between items-start mb-4">
+            <span class="material-symbols-outlined text-primary text-4xl">touch_app</span>
+            <div class="category-indicator w-8 h-1 bg-neutral-gray transition-all duration-300"></div>
+          </div>
+          <h3 class="font-headline-md text-[24px] mb-2">SMART TOUCH SWITCHES</h3>
+          <p class="text-text-muted font-body-md mb-4">Tactile elegance. Premium glass touch controls with haptic feedback and LED status.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Glass Finish</span>
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Haptic</span>
+          </div>
+        </div>
+        <div class="group category-hover p-8 rounded-3xl glass-card reveal" style="transition-delay:240ms;">
+          <div class="flex justify-between items-start mb-4">
+            <span class="material-symbols-outlined text-primary text-4xl">light_mode</span>
+            <div class="category-indicator w-8 h-1 bg-neutral-gray transition-all duration-300"></div>
+          </div>
+          <h3 class="font-headline-md text-[24px] mb-2">SMART DIMMERS</h3>
+          <p class="text-text-muted font-body-md mb-4">Atmospheric control. Single &amp; Dual Channel dimming for perfect ambiance setting.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Phase-cut</span>
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">0-10V</span>
+          </div>
+        </div>
+        <div class="group category-hover p-8 rounded-3xl glass-card reveal" style="transition-delay:320ms;">
+          <div class="flex justify-between items-start mb-4">
+            <span class="material-symbols-outlined text-primary text-4xl">palette</span>
+            <div class="category-indicator w-8 h-1 bg-neutral-gray transition-all duration-300"></div>
+          </div>
+          <h3 class="font-headline-md text-[24px] mb-2">SMART LED CONTROLLERS</h3>
+          <p class="text-text-muted font-body-md mb-4">Spectrum of light. Advanced CCT &amp; RGBW controllers for dynamic LED lighting.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">RGBW</span>
+            <span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm uppercase">Tunable White</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Floating product renders -->
+      <div class="lg:col-span-7 relative min-h-[500px] flex items-center justify-center reveal" style="transition-delay:400ms;">
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-5">
+          <span class="font-display-lg text-[200px] font-extrabold tracking-tighter text-on-surface select-none">LVZY</span>
+        </div>
+        <div class="relative z-10 w-full h-full flex items-center justify-center min-h-[400px]">
+          <img class="absolute w-[55%] z-20 rounded-2xl shadow-2xl transform -translate-x-10 -translate-y-8 hover:scale-105 transition-transform duration-700"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf2RzV2zfF_E6LV8EUz0SuYVsh0wjvWuAcYyASrjT_7NGutUb_5tNHLkXu8VzBG4CFx6SrlB_jtctGMSh7l3vqn3QkPZL5n8Vw5-U-mxC9S9yg7drrZeI-8dFPtmB68_Nw-ugjibOCc4Ocs_M5aEjghJ5LWBpZb0rsbGXRzNKI1csO9nbVfLdjKoiHDBLtXhiwm6IoNmhrLd_fcfSndJ9thvH0-5ns47RQy03dtSKN97tQOtJuxkTYKIQjp-YLlt9Thiz9XlaTqg">
+          <img class="absolute w-[42%] z-30 rounded-2xl shadow-2xl transform translate-x-16 translate-y-16 hover:scale-110 transition-transform duration-700 delay-75 border-4 border-white"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMDUCr1HUpmTRna9LlyCyX3ylUwmYaCwKxXchGutk2ex__vKrUYmka7nVYjW9q14BJs2AK8JtSplNgc3AjsA_nSqqlBwcBsZjUJMV7tu582uE0S47jHKYtxX7q6cFBIpzLzJDtI7X6jM2wTuIDIrdftp20918x6lktc2Sr_KhfY1XH76JfvEknxVH5Gq6dm21QwTfLpjuB2jzKHvURp3xqpM2hDJHidOa2OGK9Sl-QEfovkOjbnsuP4Dc3diwA69SoPiKrBNsZ3g">
+          <div class="absolute bottom-8 right-8 w-20 h-20 border-r-2 border-b-2 border-primary/20 pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connectivity Options -->
+    <div class="mt-20">
+      <div class="text-center mb-12 reveal">
+        <h3 class="font-headline-md text-headline-md mb-4 uppercase tracking-tight">Connectivity Options</h3>
+        <div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+        <p class="text-text-muted max-w-2xl mx-auto">Universal compatibility protocols that ensure your home remains connected, responsive, and future-proof.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-10 rounded-3xl glass-card text-center reveal">
+          <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl">
+            <span class="material-symbols-outlined text-primary text-3xl">star</span>
+          </div>
+          <h4 class="font-headline-md mb-3 text-[24px]">MATTER</h4>
+          <p class="text-text-muted font-body-md">The industry-unifying standard. Experience seamless cross-brand interoperability and local control security.</p>
+        </div>
+        <div class="p-10 rounded-3xl glass-card text-center reveal" style="transition-delay:100ms;">
+          <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl">
+            <span class="material-symbols-outlined text-primary text-3xl">wifi_tethering</span>
+          </div>
+          <h4 class="font-headline-md mb-3 text-[24px]">ZIGBEE 3.0</h4>
+          <p class="text-text-muted font-body-md">High-efficiency mesh networking. Reliable, low-power connectivity for large-scale home automation deployments.</p>
+        </div>
+        <div class="p-10 rounded-3xl glass-card text-center reveal" style="transition-delay:200ms;">
+          <div class="mb-6 inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl">
+            <span class="material-symbols-outlined text-primary text-3xl">wifi</span>
+          </div>
+          <h4 class="font-headline-md mb-3 text-[24px]">WI-FI</h4>
+          <p class="text-text-muted font-body-md">Instant integration. Direct cloud-to-device connectivity using your existing home network infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — PRODUCTS
+═══════════════════════════════════════ -->
+<section id="products" class="py-20 bg-surface section-divider">
+  <section id="products" class="py-20 bg-surface">
+
+```
+<div class="max-w-[1280px] mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mb-14">
+        <span class="text-primary uppercase tracking-[4px] text-sm font-semibold">
+            Our Lineup
+        </span>
+
+        <h2 class="text-4xl md:text-6xl font-bold mt-4 mb-4">
+            Smart Products For
+            <span class="text-primary">Modern Living</span>
+        </h2>
+
+        <p class="max-w-2xl mx-auto text-text-muted">
+            Explore intelligent automation solutions designed for seamless
+            control, comfort and connectivity throughout your home.
+        </p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-16">
+
+        <button class="category-btn active" data-category="all">
+            All Products
+        </button>
+
+        <button class="category-btn" data-category="gateway">
+            Smart Gateways
+        </button>
+
+        <button class="category-btn" data-category="matter">
+            Matter Devices
+        </button>
+
+        <button class="category-btn" data-category="switch">
+            Smart Switches
+        </button>
+
+        <button class="category-btn" data-category="dimmer">
+            Dimmers
+        </button>
+
+        <button class="category-btn" data-category="lighting">
+            Lighting
+        </button>
+
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+         <!-- Gatewaystart -->
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="gateway">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="smart_gateway-Ecosys_pro.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+               
+
+                <h3 class="text-2xl font-bold mb-2">
+                    ECOSYS PRO Gateway
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Zigbee 3.0 + Ethernet smart gateway supporting
+                    large-scale home automation deployments.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+       
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="gateway">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="smart_gateway-Ecosys_Lite_X5.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    ECOSYS Lite X5
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Compact Wi-Fi automation hub for apartments and
+                    smaller smart home installations.
+                </p>
+
+               <a href="#"
+                class="mt-auto w-full inline-flex items-center justify-center py-3 px-6 border-2 border-primary rounded-xl font-semibold text-primary bg-transparent hover:bg-primary hover:text-white transition-all duration-300">
+                  View Details
+              </a>
+
+            </div>
+
+        </div>
+
+         <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="gateway">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="smart_gateway-Ecosys_Lite_X3.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    ECOSYS Lite X3
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Compact Wi-Fi automation hub for apartments and
+                    smaller smart home installations.
+                </p>
+
+               <a href="#"
+                class="mt-auto w-full inline-flex items-center justify-center py-3 px-6 border-2 border-primary rounded-xl font-semibold text-primary bg-transparent hover:bg-primary hover:text-white transition-all duration-300">
+                  View Details
+              </a>
+
+            </div>
+
+        </div>
+
+         <!-- Gatewayend -->
+
+
+         <!-- matter -->
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="matter">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="matter.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    Matter INMOD Series
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Universal Matter compatible modules supporting
+                    Apple Home, Google Home and Alexa.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+  <!-- matter -->
+     
+    <!-- dimmer -->
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="dimmer">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="dimmer.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    Dimmers D2
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Smooth flicker-free dimming for premium LED
+                    lighting environments.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="dimmer">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="dimmer.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    Dimmers D2
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Smooth flicker-free dimming for premium LED
+                    lighting environments.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+          <!-- dimmer -->
+
+     <!-- lighting -->
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="lighting">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="rgbw.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    RGBW Controller
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Create immersive lighting scenes with dynamic
+                    RGBW color control.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+          <!-- lighting -->
+
+          <!-- switch -->
+        <div class="product-card glass-card rounded-3xl overflow-hidden flex flex-col"
+             data-category="switch">
+
+            <div class="bg-neutral-gray p-8">
+                <img src="switch.png"
+                     class="w-full h-56 object-contain">
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col">
+
+                <h3 class="text-2xl font-bold mb-2">
+                    ECO Toggle W3
+                </h3>
+
+                <p class="text-text-muted mb-6">
+                    Traditional tactile switch experience with
+                    advanced smart connectivity.
+                </p>
+
+                <button class="mt-auto w-full py-3 border-2 border-primary rounded-xl text-primary hover:bg-primary hover:text-white transition">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+          <!-- switch -->
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<style>
+.category-btn{
+    padding:12px 24px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    font-weight:600;
+    transition:.3s;
+}
+
+.category-btn:hover{
+    background:#ab0020;
+    color:#fff;
+}
+
+.category-btn.active{
+    background:#ab0020;
+    color:#fff;
+}
+
+.product-card{
+    transition:.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+</style>
+
+<script>
+const tabs = document.querySelectorAll('.category-btn');
+const cards = document.querySelectorAll('.product-card');
+
+tabs.forEach(tab => {
+
+    tab.addEventListener('click', () => {
+
+        tabs.forEach(btn =>
+            btn.classList.remove('active')
+        );
+
+        tab.classList.add('active');
+
+        const category =
+            tab.dataset.category;
+
+        cards.forEach(card => {
+
+            if(
+                category === 'all' ||
+                card.dataset.category === category
+            ){
+                card.style.display = 'flex';
+            }else{
+                card.style.display = 'none';
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — WHY US (ABOUT)
+═══════════════════════════════════════ -->
+<section id="why-us" class="section-divider">
+  <!-- Hero banner -->
+  <div class="relative min-h-[70vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaPNEkhaj19MleYYUXs8Seno6PoBHaO6cHcsEmTAbqfXPdSF6M7kc1aXX6HoZA3TV5zeN84OAtCD2ENP1mLjU_nL5tsPanzTtpTChu-ntIlKCB1sp1nRuyfI3AsXZf48p3lvPbwm8SHlZNXofBegXsM_ih7RxFYkq8E67pgOro__Ib_yToJvNJXoy0ynY6oUWStriQe0Jali_prWrwWx5YLSP6up03TWMZ-P9jzSYxKucTH9e8VjYi_6Tl3G7QEDzix1Ud0gcFeA">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
+    </div>
+    <div class="relative z-10 w-full max-w-[1280px] mx-auto px-6">
+      <div class="max-w-2xl p-8 md:p-12 text-white bg-black/20 backdrop-blur-sm rounded-3xl">
+        <h2 class="font-display-lg text-display-lg-mobile md:text-[64px] md:leading-[72px] leading-tight mb-6">WHY CHOOSE <br>LIVIZY HOME?</h2>
+        <p class="font-body-lg text-white/90 mb-10 max-w-lg">Future-ready smart automation solutions designed for modern homes and businesses.</p>
+        <a class="inline-flex items-center gap-2 font-label-sm uppercase tracking-widest text-white group border-b border-white/50 pb-1 hover:border-primary hover:text-primary transition-all" href="#features-grid">
+          Discover the Difference <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Grid -->
+  <div id="features-grid" class="py-20 bg-surface">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card p-10 rounded-3xl group reveal">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl" style="font-variation-settings:'FILL' 1;">security</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Reliable &amp; Secure</h3>
+          <p class="text-text-muted leading-relaxed">Advanced encryption and stable connectivity ensure your home remains private and always responsive.</p>
+        </div>
+        <div class="glass-card p-10 rounded-3xl group reveal" style="transition-delay:80ms;">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl">hub</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Future Ready</h3>
+          <p class="text-text-muted leading-relaxed">Matter-compatible ecosystem that evolves with new technology, protecting your long-term investment.</p>
+        </div>
+        <div class="glass-card p-10 rounded-3xl group reveal" style="transition-delay:160ms;">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl">keyboard_voice</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Voice Control</h3>
+          <p class="text-text-muted leading-relaxed">Seamlessly integrates with Alexa, Google Home, and Siri for hands-free intelligence.</p>
+        </div>
+        <div class="glass-card p-10 rounded-3xl group reveal" style="transition-delay:240ms;">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl">app_shortcut</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Smart App Control</h3>
+          <p class="text-text-muted leading-relaxed">Take full control of your environment from anywhere in the world with our intuitive unified dashboard.</p>
+        </div>
+        <div class="glass-card p-10 rounded-3xl group reveal" style="transition-delay:320ms;">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl">eco</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Energy Efficient</h3>
+          <p class="text-text-muted leading-relaxed">Intelligent monitoring and automation that actively reduces power consumption and monthly utility costs.</p>
+        </div>
+        <div class="glass-card p-10 rounded-3xl group reveal" style="transition-delay:400ms;">
+          <div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 text-primary">
+            <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+          </div>
+          <h3 class="font-headline-md text-[28px] mb-4 group-hover:text-primary transition-colors">Premium Design</h3>
+          <p class="text-text-muted leading-relaxed">Elegant products crafted with high-end materials to complement the most sophisticated modern interiors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform compatibility -->
+  <div class="py-16 bg-surface-container-low border-y border-surface-variant/30">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <p class="text-center font-label-sm uppercase tracking-[0.2em] text-secondary mb-12">Works With Leading Platforms</p>
+      <div class="flex flex-wrap justify-center items-center gap-10 md:gap-20 opacity-60">
+        <div class="group cursor-default flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-5xl group-hover:text-primary transition-colors">matter</span>
+          <span class="text-xs font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">MATTER</span>
+        </div>
+        <div class="group cursor-default flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-5xl group-hover:text-primary transition-colors">ear_sound</span>
+          <span class="text-xs font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">ALEXA</span>
+        </div>
+        <div class="group cursor-default flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-5xl group-hover:text-primary transition-colors">google_home</span>
+          <span class="text-xs font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">GOOGLE</span>
+        </div>
+        <div class="group cursor-default flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-5xl group-hover:text-primary transition-colors">home_iot_device</span>
+          <span class="text-xs font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">APPLE</span>
+        </div>
+        <div class="group cursor-default flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-5xl group-hover:text-primary transition-colors">smart_outlet</span>
+          <span class="text-xs font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">SMARTTHINGS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust Indicators -->
+  <div class="py-12 bg-surface-container-lowest">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+        <div class="flex flex-col items-center text-center">
+          <span class="material-symbols-outlined text-3xl text-primary mb-3">support_agent</span>
+          <span class="font-label-sm uppercase tracking-widest text-secondary">24/7 Support</span>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <span class="material-symbols-outlined text-3xl text-primary mb-3">engineering</span>
+          <span class="font-label-sm uppercase tracking-widest text-secondary">Professional Installation</span>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <span class="material-symbols-outlined text-3xl text-primary mb-3">workspace_premium</span>
+          <span class="font-label-sm uppercase tracking-widest text-secondary">Premium Quality</span>
+        </div>
+        <div class="flex flex-col items-center text-center">
+          <span class="material-symbols-outlined text-3xl text-primary mb-3">update</span>
+          <span class="font-label-sm uppercase tracking-widest text-secondary">Future Proof Tech</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Us CTA banner -->
+  <div class="py-20 bg-on-surface text-background relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full blur-[120px] animate-pulse"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary rounded-full blur-[100px] animate-pulse" style="animation-delay:2s;"></div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-6 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <h3 class="font-display-lg text-headline-md mb-4">Engineered for the Future</h3>
+        <p class="text-text-muted max-w-2xl mx-auto">Our commitment to open standards and precision hardware ensures your investment lasts for decades.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="flex flex-col items-center text-center reveal group">
+          <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mb-6 group-hover:border-primary group-hover:bg-primary/10 transition-all duration-500">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">update</span>
+          </div>
+          <h4 class="font-body-lg font-bold mb-3 group-hover:text-primary transition-colors">Future Ready</h4>
+          <p class="text-text-muted">OTA updates ensure your hardware stays compatible with evolving smart home standards.</p>
+        </div>
+        <div class="flex flex-col items-center text-center reveal group" style="transition-delay:100ms;">
+          <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mb-6 group-hover:border-primary group-hover:bg-primary/10 transition-all duration-500">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">hub</span>
+          </div>
+          <h4 class="font-body-lg font-bold mb-3 group-hover:text-primary transition-colors">Matter Compatible</h4>
+          <p class="text-text-muted">Native support for the Matter protocol allows LIVIZY to play well with Apple, Google, and Amazon.</p>
+        </div>
+        <div class="flex flex-col items-center text-center reveal group" style="transition-delay:200ms;">
+          <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mb-6 group-hover:border-primary group-hover:bg-primary/10 transition-all duration-500">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">lock_open</span>
+          </div>
+          <h4 class="font-body-lg font-bold mb-3 group-hover:text-primary transition-colors">Privacy First</h4>
+          <p class="text-text-muted">Local processing means your data stays in your home, never on a third-party server.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     EXPERIENCE BANNER
+═══════════════════════════════════════ -->
+<section class="relative h-[500px] flex items-center justify-center overflow-hidden section-divider">
+  <img class="absolute inset-0 w-full h-full object-cover scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXe26UMk1CfgJp1JQHpkH-4xxpvKRZZOdNWwJPyEKhRsdIgwPsSoO5DEf9y92uN6Re15BRgzTU-udWbjsT8k9HAlCcsFzSkKNkvjxiwxN6_dpG_djcB1suJdKP8KZouamG7I3o8DPlnQ0vYoSnKN9s5OJ2DbjewJzfIVlkVfK9Q94Fa5JijMJS6IHNNbMawK3gAMalAUTfij3UjHQO553VwL8mzVmPnLVjerEcXLx6Wxz2iOMBjMb1tPA7eIvwX40KUz_eoiplPQ">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+  <div class="relative z-10 text-center px-6 reveal active">
+    <h2 class="font-display-lg text-display-lg-mobile md:text-[64px] md:leading-[72px] text-white mb-6 drop-shadow-2xl">Smarter Home. Better Life.</h2>
+    <p class="text-white/90 font-body-lg max-w-2xl mx-auto mb-10 drop-shadow-lg">Experience the tranquility of a home that understands you. Elevate every moment with invisible technology.</p>
+    <a href="#contact" class="bg-primary text-white px-10 py-5 rounded-full font-label-sm text-label-sm font-bold hover:scale-110 hover:shadow-2xl hover:shadow-primary/40 transition-all duration-500">
+      Book a Live Demo
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — CONTACT
+═══════════════════════════════════════ -->
+<section id="contact" class="py-20 bg-surface-bright section-divider">
+  <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <div class="reveal">
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3 block">Get in Touch</span>
+      <h2 class="font-display-lg text-headline-md mb-6 text-on-surface">Ready to Build a<br><span class="text-primary">Smarter Home?</span></h2>
+      <p class="text-text-muted font-body-lg mb-10">Our design specialists are ready to help you plan your intelligent ecosystem. Let's talk about your project.</p>
+      <div class="space-y-6 mb-10">
+        <div class="flex items-start gap-4 group">
+          <div class="p-3 bg-surface-container rounded-xl text-primary transition-transform group-hover:scale-110 duration-300">
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Email Us</h4>
+            <p class="text-text-muted">solutions@livizyhome.com</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 group">
+          <div class="p-3 bg-surface-container rounded-xl text-primary transition-transform group-hover:scale-110 duration-300">
+            <span class="material-symbols-outlined">call</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Call Center</h4>
+            <p class="text-text-muted">+1 (800) LIV-HOME</p>
+          </div>
+        </div>
+      </div>
+      <!-- Ready to Build CTA -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#contact" class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-sm uppercase tracking-widest text-center hover:opacity-90 transition-all hover:scale-105">Get Quote</a>
+        <a href="mailto:solutions@livizyhome.com" class="border-[1.5px] border-on-surface text-on-surface px-10 py-4 rounded-full font-label-sm uppercase tracking-widest text-center hover:bg-on-surface hover:text-white transition-all hover:scale-105">Contact Us</a>
+      </div>
+    </div>
+    <div class="glass-card p-8 md:p-10 rounded-[32px] reveal shadow-2xl border-white/40" style="transition-delay:200ms;">
+      <h3 class="font-headline-md text-[24px] mb-6 text-on-surface">Send a Request</h3>
+      <form class="space-y-6" onsubmit="return false;">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="font-label-sm text-label-sm text-on-surface uppercase font-bold tracking-wider">Name</label>
+            <input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe" type="text">
+          </div>
+          <div class="space-y-2">
+            <label class="font-label-sm text-label-sm text-on-surface uppercase font-bold tracking-wider">Phone</label>
+            <input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="+1 (555) 000-0000" type="tel">
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label class="font-label-sm text-label-sm text-on-surface uppercase font-bold tracking-wider">Email Address</label>
+          <input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com" type="email">
+        </div>
+        <div class="space-y-2">
+          <label class="font-label-sm text-label-sm text-on-surface uppercase font-bold tracking-wider">Message</label>
+          <textarea class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Tell us about your project..." rows="4"></textarea>
+        </div>
+        <button class="w-full bg-primary-container text-on-primary py-4 rounded-xl font-bold hover:bg-primary transition-all duration-300 shadow-xl shadow-primary/20 hover:scale-[1.02]">
+          Send Request
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-16">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-2xl opacity-50">home_iot_device</span>
+          <span class="font-display-lg text-[20px] text-secondary-fixed-dim font-bold">LIVIZY HOME</span>
+        </div>
+        <p class="font-body-md text-text-muted text-sm">Precision Engineering for Modern Living. Elevating residential spaces through smart automation.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all">
+            <span class="material-symbols-outlined text-[18px]">public</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all">
+            <span class="material-symbols-outlined text-[18px]">alternate_email</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all">
+            <span class="material-symbols-outlined text-[18px]">share</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h5 class="font-label-sm text-label-sm font-bold text-on-surface uppercase mb-5 tracking-widest">Ecosystem</h5>
+        <ul class="space-y-3">
+          <li><a href="#home" class="text-text-muted font-label-sm hover:text-primary transition-colors">Smart Hubs</a></li>
+          <li><a href="#categories" class="text-text-muted font-label-sm hover:text-primary transition-colors">Categories</a></li>
+          <li><a href="#products" class="text-text-muted font-label-sm hover:text-primary transition-colors">Products</a></li>
+          <li><a href="#why-us" class="text-text-muted font-label-sm hover:text-primary transition-colors">Energy Mgmt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-label-sm text-label-sm font-bold text-on-surface uppercase mb-5 tracking-widest">Products</h5>
+        <ul class="space-y-3">
+          <li><a href="#products" class="text-text-muted font-label-sm hover:text-primary transition-colors">ECOSYS Series</a></li>
+          <li><a href="#products" class="text-text-muted font-label-sm hover:text-primary transition-colors">Zigbee Modules</a></li>
+          <li><a href="#products" class="text-text-muted font-label-sm hover:text-primary transition-colors">Matter Gateway</a></li>
+          <li><a href="#products" class="text-text-muted font-label-sm hover:text-primary transition-colors">Touch Panels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-label-sm text-label-sm font-bold text-on-surface uppercase mb-5 tracking-widest">Support</h5>
+        <ul class="space-y-3 mb-6">
+          <li><a href="#" class="text-text-muted font-label-sm hover:text-primary transition-colors">Product Help</a></li>
+          <li><a href="#" class="text-text-muted font-label-sm hover:text-primary transition-colors">Warranty Info</a></li>
+          <li><a href="#" class="text-text-muted font-label-sm hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="text-text-muted font-label-sm hover:text-primary transition-colors">Terms of Service</a></li>
+        </ul>
+        <div class="flex gap-2">
+          <input class="bg-surface-container-low border border-outline-variant/30 rounded-full px-4 py-2 text-sm focus:ring-1 focus:ring-primary w-full" placeholder="Your email" type="email">
+          <button class="bg-primary text-white p-2.5 rounded-full hover:scale-105 transition-transform shrink-0">
+            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-label-sm text-label-sm text-text-muted">© 2024 LIVIZY HOME. Precision Engineering for Modern Living.</p>
+      <div class="flex gap-6 text-label-sm font-label-sm text-text-muted">
+        <a href="#" class="hover:text-primary transition-colors">Privacy</a>
+        <a href="#" class="hover:text-primary transition-colors">Terms</a>
+        <a href="#" class="hover:text-primary transition-colors">Global</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════ -->
+<script>
+  // ── Mobile Menu Toggle ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('ham-open');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('ham-open');
+    });
+  });
+
+  // ── Nav scroll effect ──
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('nav-scrolled');
+    } else {
+      header.classList.remove('nav-scrolled');
+    }
+  });
+
+  // ── Active nav link on scroll ──
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+          link.classList.add('text-text-muted');
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+            link.classList.remove('text-text-muted');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // ── Reveal on scroll ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        // Trigger counters
+        entry.target.querySelectorAll('.counter').forEach(startCounter);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── Counter animation ──
+  function startCounter(el) {
+    if (el.classList.contains('counted')) return;
+    el.classList.add('counted');
+    const target = +el.getAttribute('data-target');
+    const suffix = target >= 1000 ? '+' : '+';
+    let current = 0;
+    const step = target / 80;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  }
+
+  // ── Smooth scroll for anchor links ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── Glass card icon glow ──
+  document.querySelectorAll('.glass-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const icon = card.querySelector('.material-symbols-outlined');
+      if (icon) { icon.style.filter = 'drop-shadow(0 0 10px rgba(210,32,50,0.5))'; icon.style.transition = 'filter 0.4s ease'; }
+    });
+    card.addEventListener('mouseleave', () => {
+      const icon = card.querySelector('.material-symbols-outlined');
+      if (icon) icon.style.filter = 'none';
+    });
+  });
+</script>
+</body>
+</html>
